@@ -4,6 +4,7 @@ import { Diplomado } from "./pages/Diplomado";
 import { Infiltraciones } from "./pages/Infiltraciones";
 import { Privacidad } from "./pages/Privacidad";
 import { CookieBanner } from "./components/CookieBanner";
+import { BookingModal } from "./components/BookingModal";
 
 function Routes() {
   const { path } = useRouter();
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <Router>
       <Routes />
+      <BookingModal />
       <CookieBanner />
     </Router>
   );

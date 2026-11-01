@@ -62,8 +62,12 @@ function onClick(event) {
   // Reseñas y mapa usan el mismo enlace de Google Maps.
   if (type === "mapa" && link.closest(".reviews")) type = "resenas-google";
 
-  const zone = zoneOf(link);
-  const detail = detailOf(link);
+  sendButton(type, link, link.href);
+}
+
+function sendButton(type, el, url) {
+  const zone = zoneOf(el);
+  const detail = detailOf(el);
   trackEvent(type);
   trackEvent([type, zone, detail].filter(Boolean).join(" · "));
 
@@ -74,8 +78,14 @@ function onClick(event) {
     boton: type,
     zona: zone,
     detalle: detail,
-    link_url: link.href,
+    link_url: url,
   });
+}
+
+// Para botones que no son enlaces (ej. "Agendar ecografía en línea").
+// Solo registra si la persona aceptó las cookies.
+export function trackButton(type, el, url = "") {
+  if (started) sendButton(type, el, url);
 }
 
 // Consentimiento de cookies: Clarity solo se carga si la persona acepta.

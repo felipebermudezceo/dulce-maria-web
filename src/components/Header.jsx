@@ -6,6 +6,7 @@ import { contact } from "../data/contact";
 import { whatsappUrl } from "../lib/whatsapp";
 import { Link, useRouter } from "../lib/router";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { BookingButton } from "./BookingButton";
 
 function HeaderNavLink({ link, className, onNavigate }) {
   const { path } = useRouter();
@@ -156,6 +157,13 @@ export function Header() {
             <br />
             {contact.address.city}
           </p>
+          {onHome && (
+            <BookingButton
+              className="btn btn-book"
+              iconSize={18}
+              onClick={() => setOpen(false)}
+            />
+          )}
           <a
             className="btn btn-fill"
             href={whatsappUrl()}

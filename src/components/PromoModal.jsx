@@ -19,7 +19,10 @@ export function PromoModal() {
 
   useEffect(() => {
     if (!promo.enabled || wasClosed()) return undefined;
-    const timer = window.setTimeout(() => setOpen(true), promo.delayMs);
+    const timer = window.setTimeout(() => {
+      // Si la persona ya está agendando, no la interrumpe.
+      if (!document.body.classList.contains("booking-open")) setOpen(true);
+    }, promo.delayMs);
     return () => window.clearTimeout(timer);
   }, []);
 

@@ -36,7 +36,7 @@ export function Home() {
         <CTA />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton showBooking />
       <PromoModal />
     </>
   );

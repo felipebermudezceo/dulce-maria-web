@@ -5,6 +5,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { InstagramIcon } from "./InstagramIcon";
 import { Icon } from "./Icon";
 import { HeroNotice } from "./HeroNotice";
+import { BookingButton } from "./BookingButton";
 
 const trustIcons = ["shield", "monitor", "check", "heart"];
 
@@ -21,6 +22,7 @@ export function Hero() {
           <p className="lead">{hero.lead}</p>
 
           <div className="hero-actions">
+            <BookingButton />
             <a
               className="btn btn-fill"
               href={whatsappUrl()}

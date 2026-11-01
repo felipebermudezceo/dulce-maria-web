@@ -129,6 +129,14 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   box-shadow: var(--shadow-btn);
 }
 .btn-fill:hover { background: var(--teal-deep); transform: translateY(-1px); }
+/* Agendar en línea: el botón más visible del sitio */
+.btn-book {
+  background: var(--petrol);
+  color: #fff;
+  font-family: inherit;
+  box-shadow: 0 10px 22px rgba(15, 58, 72, 0.28);
+}
+.btn-book:hover { background: var(--petrol-soft); transform: translateY(-1px); }
 .btn-ghost {
   background: transparent;
   color: var(--petrol);
@@ -1164,6 +1172,7 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
     gap: 12px;
     margin: 0 auto 10px;
   }
+  .hero-actions .btn-book,
   .hero-actions .btn-fill,
   .hero-actions .btn-instagram {
     width: 100%;
@@ -1327,6 +1336,8 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
     height: 52px;
   }
   body { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+  body:has(.book-fab) { padding-bottom: calc(196px + env(safe-area-inset-bottom)); }
+  .book-fab { min-height: 48px; padding: 0 16px; font-size: 0.92rem; }
   .site-footer { padding-bottom: 24px; }
 }
 
@@ -1619,4 +1630,80 @@ body.promo-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .promo-backdrop,
   .promo-dialog { animation: none; }
+}
+
+/* Agenda en línea: botón flotante y ventana con el calendario */
+.float-bar-actions:has(.book-fab) { align-items: flex-end; }
+.float-bar-actions:has(.book-fab) .ig-fab,
+.float-bar-actions:has(.book-fab) .wa-fab { margin-right: 2px; }
+.book-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--petrol);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(15, 58, 72, 0.32);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+  animation: promo-rise 0.35s var(--ease);
+}
+.book-fab:hover { background: var(--petrol-soft); transform: translateY(-2px); }
+.book-fab:active { transform: scale(0.97); }
+
+body.booking-open { overflow: hidden; }
+.book-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 58, 72, 0.55);
+  animation: promo-fade 0.3s var(--ease);
+}
+.book-backdrop[hidden] { display: none; }
+.book-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  height: min(860px, calc(100dvh - 32px));
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(15, 58, 72, 0.3);
+  overflow: hidden;
+  animation: promo-rise 0.4s var(--ease);
+}
+.book-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.book-head h2 { margin: 0; font-size: 1.1rem; color: var(--petrol); }
+.book-close { position: static; flex-shrink: 0; box-shadow: none; }
+.book-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.book-body iframe { display: block; min-height: 720px; }
+
+@media (max-width: 640px) {
+  .book-backdrop { padding: 0; }
+  .book-dialog { width: 100%; height: 100dvh; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-backdrop,
+  .book-dialog,
+  .book-fab { animation: none; }
 }
