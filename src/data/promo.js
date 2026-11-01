@@ -18,5 +18,5 @@ export const promo = {
   whatsappMessage: "Hola, quiero agendar una citología",
   button: "Agendar por WhatsApp",
   dismiss: "Ahora no",
-  delayMs: 1200,
+  delayMs: 5000, // aparece 5 segundos después de entrar
 };
