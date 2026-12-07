@@ -1707,3 +1707,125 @@ body.booking-open { overflow: hidden; }
   .book-dialog,
   .book-fab { animation: none; }
 }
+
+/* ---------- Pantalla de bienvenida (splash) ---------- */
+
+body.splash-open { overflow: hidden; }
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, var(--mint) 0%, var(--white) 62%);
+  cursor: pointer;
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.splash.is-leaving {
+  opacity: 0;
+  transform: translateY(-4%);
+  pointer-events: none;
+}
+
+.splash-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(220px, 56vw);
+  aspect-ratio: 1;
+  margin-bottom: 44px;
+}
+
+.splash-logo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 18px 50px rgba(15, 58, 72, 0.14);
+  animation: splash-logo-in 0.9s var(--ease) both;
+}
+
+/* Ondas de ultrasonido que salen del logo */
+.splash-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  opacity: 0;
+  animation: splash-wave 2.1s var(--ease) 0.5s infinite;
+}
+.splash-wave:nth-child(2) { animation-delay: 0.9s; }
+.splash-wave:nth-child(3) { animation-delay: 1.3s; }
+
+.splash-name {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--petrol);
+  animation: splash-text-in 0.8s var(--ease) 0.45s both;
+}
+
+.splash-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  animation: splash-text-in 0.8s var(--ease) 0.65s both;
+}
+
+/* Barra de carga, como el barrido del ecógrafo */
+.splash-bar {
+  position: relative;
+  width: 120px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+  animation: splash-text-in 0.6s var(--ease) 0.8s both;
+}
+.splash-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--teal), var(--petrol));
+  transform-origin: left;
+  animation: splash-bar 1.5s var(--ease) 0.85s both;
+}
+
+@keyframes splash-logo-in {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-wave {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes splash-text-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash *,
+  .splash *::after { animation: none !important; }
+  .splash-wave { display: none; }
+  .splash.is-leaving { transform: none; }
+}

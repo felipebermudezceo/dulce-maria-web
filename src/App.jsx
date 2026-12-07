@@ -5,6 +5,7 @@ import { Infiltraciones } from "./pages/Infiltraciones";
 import { Privacidad } from "./pages/Privacidad";
 import { CookieBanner } from "./components/CookieBanner";
 import { BookingModal } from "./components/BookingModal";
+import { Splash } from "./components/Splash";
 
 function Routes() {
   const { path } = useRouter();
@@ -20,6 +21,7 @@ export default function App() {
       <Routes />
       <BookingModal />
       <CookieBanner />
+      <Splash />
     </Router>
   );
 }
