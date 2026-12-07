@@ -311,7 +311,6 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
 .hero-title-accent { color: var(--teal); }
 .hero-copy .lead { margin-bottom: 28px; text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
-.hero-actions .hero-secondary { flex: 1 1 auto; min-width: 240px; }
 .trust-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1173,40 +1172,12 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
     margin: 0 auto 10px;
   }
   .hero-actions .btn-book,
-  .hero-actions .btn-fill,
-  .hero-actions .btn-instagram {
+  .hero-actions .btn-fill {
     width: 100%;
     min-height: 56px;
     border-radius: 999px;
     font-size: 1.125rem;
     box-shadow: 0 6px 16px rgba(27, 180, 196, 0.18);
-  }
-  .hero-actions .btn-instagram {
-    box-shadow: none;
-    font-size: 1rem;
-    min-height: 52px;
-  }
-  .hero-secondary {
-    flex: 0 0 auto;
-    width: auto;
-    min-width: 0;
-    min-height: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    justify-content: center;
-    align-self: center;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--teal);
-  }
-  .hero-secondary:hover,
-  .hero-secondary:active {
-    background: none;
-    border-color: transparent;
-    color: var(--petrol);
-    transform: none;
   }
   .trust-pills {
     display: grid;
