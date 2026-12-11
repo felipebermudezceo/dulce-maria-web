@@ -14,7 +14,7 @@ export function UltrasoundCard({ service, icon }) {
       <div className="study-card-actions">
         <BookingButton
           className="study-btn study-btn-online"
-          label="Agendar en línea"
+          label="Agendar"
           iconSize={16}
           aria-label={`Agendar en línea: ${service.title}`}
         />
@@ -25,8 +25,7 @@ export function UltrasoundCard({ service, icon }) {
           rel="noopener noreferrer"
           aria-label={`Agendar por WhatsApp: ${service.title}`}
         >
-          <WhatsAppIcon />
-          WhatsApp
+          <WhatsAppIcon size={18} />
         </a>
       </div>
     </article>

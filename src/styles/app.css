@@ -571,34 +571,44 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   flex: 1;
 }
 .study-card-actions {
-  display: grid;
+  display: flex;
+  align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .study-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 42px;
-  padding: 8px 12px;
-  border: 0;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--white);
-  text-align: center;
-  transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.study-btn svg { flex: none; width: 16px; height: 16px; }
-.study-btn-online { background: var(--petrol); }
-.study-btn-wa { background: var(--whatsapp); }
+.study-btn svg { flex: none; width: 15px; height: 15px; }
+.study-btn-online {
+  flex: 1;
+  color: var(--petrol);
+  background: var(--mint);
+  border-color: #cfe9ed;
+}
+.study-btn-wa {
+  flex: none;
+  width: 38px;
+  padding: 0;
+  color: #1a9e4c;
+  background: #eafaf0;
+  border-color: #cdeedb;
+}
+.study-btn-wa svg { width: 18px; height: 18px; }
 @media (hover: hover) and (pointer: fine) {
-  .study-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(15, 58, 72, 0.14); }
-  .study-btn-online:hover { background: var(--petrol-soft); }
-  .study-btn-wa:hover { background: #1ebe5b; }
+  .study-btn-online:hover { color: var(--white); background: var(--petrol); border-color: var(--petrol); }
+  .study-btn-wa:hover { color: var(--white); background: var(--whatsapp); border-color: var(--whatsapp); }
 }
 .other-study {
   display: flex;
@@ -1292,8 +1302,8 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   .study-card strong { font-size: 0.84rem; }
   .study-card-desc { font-size: 0.72rem; }
   .study-card-actions { margin-top: 12px; gap: 6px; }
-  .study-btn { min-height: 40px; padding: 8px 6px; gap: 6px; font-size: 0.72rem; }
-  .study-btn svg { width: 14px; height: 14px; }
+  .study-btn { min-height: 36px; padding: 6px 10px; gap: 5px; font-size: 0.74rem; }
+  .study-btn-wa { width: 36px; padding: 0; }
   .review-card { min-height: 236px; padding: 18px 16px 16px; }
   .reviews-head { align-items: flex-start; }
   .location-actions { flex-direction: column; }
