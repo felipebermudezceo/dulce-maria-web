@@ -536,7 +536,6 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
     box-shadow: 0 12px 28px rgba(15, 58, 72, 0.08);
     transform: translateY(-4px);
   }
-  .study-card:hover em { transform: translateX(4px); }
   .study-card:hover .study-card-icon { transform: translateY(-2px); }
 }
 .study-card-icon {
@@ -571,15 +570,35 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   color: var(--muted);
   flex: 1;
 }
-.study-card em {
+.study-card-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.study-btn {
   display: inline-flex;
   align-items: center;
-  margin-top: 16px;
-  font-style: normal;
-  font-size: 0.82rem;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--teal);
-  transition: transform 0.25s var(--ease);
+  line-height: 1.2;
+  color: var(--white);
+  text-align: center;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.study-btn svg { flex: none; width: 16px; height: 16px; }
+.study-btn-online { background: var(--petrol); }
+.study-btn-wa { background: var(--whatsapp); }
+@media (hover: hover) and (pointer: fine) {
+  .study-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(15, 58, 72, 0.14); }
+  .study-btn-online:hover { background: var(--petrol-soft); }
+  .study-btn-wa:hover { background: #1ebe5b; }
 }
 .other-study {
   display: flex;
@@ -1272,7 +1291,9 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   .study-card { padding: 16px 14px 14px; }
   .study-card strong { font-size: 0.84rem; }
   .study-card-desc { font-size: 0.72rem; }
-  .study-card em { margin-top: 12px; font-size: 0.76rem; }
+  .study-card-actions { margin-top: 12px; gap: 6px; }
+  .study-btn { min-height: 40px; padding: 8px 6px; gap: 6px; font-size: 0.72rem; }
+  .study-btn svg { width: 14px; height: 14px; }
   .review-card { min-height: 236px; padding: 18px 16px 16px; }
   .reviews-head { align-items: flex-start; }
   .location-actions { flex-direction: column; }
