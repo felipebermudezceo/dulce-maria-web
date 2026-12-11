@@ -10,7 +10,7 @@
  */
 
 export const promo = {
-  enabled: true,
+  enabled: false,
   id: "citologia",
   image: "/images/citologia.jpg",
   imageAlt:
