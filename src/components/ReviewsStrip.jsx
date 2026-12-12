@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { reviews } from "../data/reviews";
 
 function GoogleMark() {
@@ -42,8 +43,70 @@ function StripCard({ review, hidden }) {
   );
 }
 
+// Avanza sola; con el dedo (o el trackpad) se puede deslizar libremente.
+// Al soltar, espera unos segundos y sigue avanzando.
+const SPEED = 0.35; // píxeles por cuadro
+const RESUME_MS = 2500;
+
+function useAutoScroll(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    let pausedUntil = 0;
+    let holding = false;
+    let pos = el.scrollLeft;
+
+    const loop = (now) => {
+      const half = el.scrollWidth / 2;
+      if (!reduced && !holding && now > pausedUntil && half > el.clientWidth) {
+        pos += SPEED;
+        if (pos >= half) pos -= half;
+        el.scrollLeft = pos;
+      } else {
+        // Si la persona deslizó, seguir desde donde la dejó (y dar la vuelta).
+        if (el.scrollLeft >= half) el.scrollLeft -= half;
+        else if (el.scrollLeft <= 0 && half > el.clientWidth) el.scrollLeft += half;
+        pos = el.scrollLeft;
+      }
+      frame = requestAnimationFrame(loop);
+    };
+
+    const hold = () => { holding = true; };
+    const release = () => { holding = false; pausedUntil = performance.now() + RESUME_MS; };
+    const nudge = () => { pausedUntil = performance.now() + RESUME_MS; };
+
+    el.addEventListener("pointerdown", hold);
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("mouseenter", hold);
+    window.addEventListener("pointerup", release);
+    el.addEventListener("touchend", release);
+    el.addEventListener("mouseleave", release);
+    el.addEventListener("wheel", nudge, { passive: true });
+    el.addEventListener("focusin", hold);
+    el.addEventListener("focusout", release);
+    frame = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("pointerdown", hold);
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("mouseenter", hold);
+      window.removeEventListener("pointerup", release);
+      el.removeEventListener("touchend", release);
+      el.removeEventListener("mouseleave", release);
+      el.removeEventListener("wheel", nudge);
+      el.removeEventListener("focusin", hold);
+      el.removeEventListener("focusout", release);
+    };
+  }, [ref]);
+}
+
 export function ReviewsStrip() {
   const items = reviews.items;
+  const viewportRef = useRef(null);
+  useAutoScroll(viewportRef);
   return (
     <section className="rstrip" aria-label="Opiniones de pacientes en Google">
       <a
@@ -60,7 +123,7 @@ export function ReviewsStrip() {
         </span>
         <em>Ver todas ↗</em>
       </a>
-      <div className="rstrip-viewport">
+      <div className="rstrip-viewport" ref={viewportRef}>
         <div className="rstrip-track">
           {items.map((review) => (
             <StripCard key={review.name} review={review} />
