@@ -16,6 +16,8 @@
   --line: #dfe9eb;
   --whatsapp: #25d366;
   --gold: #c4a35a;
+  --orange: #ff6a2b;
+  --orange-deep: #f0541a;
   --shadow: 0 10px 30px rgba(15, 58, 72, 0.08);
   --shadow-btn: 0 8px 18px rgba(27, 180, 196, 0.22);
   --radius: 20px;
@@ -154,7 +156,8 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   box-shadow: var(--shadow-btn);
 }
 .btn-header:hover { background: var(--teal-deep); }
-.btn-header-ghost {
+.btn-header-ghost,
+.btn-header-course {
   min-height: 40px;
   padding: 0 16px;
   font-size: 0.82rem;
@@ -924,7 +927,8 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   .nav-mobile { padding-inline: 16px; }
   .brand img { height: 40px; max-width: 100%; }
   .header-actions .btn-header,
-  .header-actions .btn-header-ghost {
+  .header-actions .btn-header-ghost,
+  .header-actions .btn-header-course {
     min-height: 32px;
     padding: 0 10px;
     font-size: 0.7rem;
@@ -1122,7 +1126,8 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
   .header-actions { gap: 4px; }
   .header-actions .btn-header svg { display: none; }
   .header-actions .btn-header,
-  .header-actions .btn-header-ghost {
+  .header-actions .btn-header-ghost,
+  .header-actions .btn-header-course {
     min-height: 30px;
     padding: 0 8px;
     font-size: 0.66rem;
@@ -1153,7 +1158,8 @@ h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 800; }
 @media (max-width: 360px) {
   .header-actions .btn-header svg { display: none; }
   .header-actions .btn-header,
-  .header-actions .btn-header-ghost {
+  .header-actions .btn-header-ghost,
+  .header-actions .btn-header-course {
     min-height: 28px;
     padding: 0 7px;
     font-size: 0.62rem;
@@ -2139,3 +2145,13 @@ body.splash-open { overflow: hidden; }
 .nav-more-sep { height: 1px; margin: 6px 8px; background: var(--line); }
 .nav-mobile .nav-mobile-extra { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 .nav-mobile .nav-mobile-extra a { flex: 1 1 auto; justify-content: center; }
+
+/* ---------- Botón Cursos (naranja) ---------- */
+
+.btn-header-course {
+  font-weight: 600; white-space: nowrap;
+  background: var(--orange); border: 1px solid var(--orange); color: #fff;
+  box-shadow: 0 8px 18px rgba(255, 106, 43, 0.25);
+}
+.btn-header-course:hover,
+.btn-header-course.is-active { background: var(--orange-deep); border-color: var(--orange-deep); color: #fff; }
