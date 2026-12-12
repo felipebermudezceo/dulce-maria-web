@@ -17,14 +17,15 @@ export const site = {
 };
 
 export const navigation = [
+  // "main: true" = se ve en la barra del computador; el resto va en "Más".
   { href: "#inicio", label: "Inicio" },
-  { href: "#servicios", label: "Ecografías" },
-  { href: "#guia", label: "¿Cuál necesito?" },
-  { href: "#precios", label: "Precios" },
-  { href: "#nosotros", label: "Nosotros" },
+  { href: "#servicios", label: "Ecografías", main: true },
+  { href: "#guia", label: "¿Cuál necesito?", main: true },
+  { href: "#precios", label: "Precios", main: true },
+  { href: "#nosotros", label: "Nosotros", main: true },
   { href: "#reseñas", label: "Reseñas" },
   { href: "#preguntas", label: "Preguntas" },
-  { href: "#ubicacion", label: "Ubicación" },
+  { href: "#ubicacion", label: "Ubicación", main: true },
 ];
 
 export const headerCta = "Agenda tu cita";

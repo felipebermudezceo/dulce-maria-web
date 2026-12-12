@@ -47,6 +47,7 @@ export function Header() {
   const { path } = useRouter();
   const onHome = path === "/";
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#inicio");
 
@@ -103,21 +104,50 @@ export function Header() {
         )}
 
         <nav className="nav-desktop" aria-label="Principal">
-          {navigation.map((item) => (
-            <a
-              key={item.href}
-              href={sectionHref(item.href)}
-              className={onHome && active === item.href ? "is-active" : undefined}
-              onClick={() => setOpen(false)}
+          {navigation
+            .filter((item) => item.main)
+            .map((item) => (
+              <a
+                key={item.href}
+                href={sectionHref(item.href)}
+                className={onHome && active === item.href ? "is-active" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          <div
+            className={`nav-more${moreOpen ? " is-open" : ""}`}
+            onMouseEnter={() => setMoreOpen(true)}
+            onMouseLeave={() => setMoreOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              aria-haspopup="true"
+              onClick={() => setMoreOpen((v) => !v)}
             >
-              {item.label}
-            </a>
-          ))}
+              Más
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div className="nav-more-menu" onClick={() => setMoreOpen(false)}>
+              {navigation
+                .filter((item) => !item.main && item.href !== "#inicio")
+                .map((item) => (
+                  <a key={item.href} href={sectionHref(item.href)}>
+                    {item.label}
+                  </a>
+                ))}
+              <span className="nav-more-sep" aria-hidden="true" />
+              <HeaderNavLink link={infiltracionesLink} className="nav-more-link" />
+              <HeaderNavLink link={courses} className="nav-more-link" />
+            </div>
+          </div>
         </nav>
 
         <div className="header-actions">
-          <HeaderNavLink link={infiltracionesLink} className="btn btn-header-ghost" />
-          <HeaderNavLink link={courses} className="btn btn-header-ghost" />
           <a
             className="btn btn-header"
             href={whatsappUrl()}
@@ -152,6 +182,10 @@ export function Header() {
               {item.label}
             </a>
           ))}
+          <div className="nav-mobile-extra">
+            <HeaderNavLink link={infiltracionesLink} className="btn btn-header-ghost" onNavigate={() => setOpen(false)} />
+            <HeaderNavLink link={courses} className="btn btn-header-ghost" onNavigate={() => setOpen(false)} />
+          </div>
           <p className="nav-mobile-meta">
             {contact.address.street}
             <br />

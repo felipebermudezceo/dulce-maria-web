@@ -2110,3 +2110,32 @@ body.splash-open { overflow: hidden; }
   .price-name { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; }
   .price-name > :first-child { margin-left: 0; }
 }
+
+/* ---------- Menú "Más" (computador) ---------- */
+
+.nav-more { position: relative; }
+.nav-more > button {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--petrol); opacity: 0.72;
+  transition: opacity 0.2s var(--ease);
+}
+.nav-more > button svg { transition: transform 0.2s var(--ease); }
+.nav-more.is-open > button { opacity: 1; }
+.nav-more.is-open > button svg { transform: rotate(180deg); }
+.nav-more-menu {
+  position: absolute; top: 100%; right: -14px; z-index: 50;
+  display: flex; flex-direction: column; min-width: 190px; padding: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
+}
+.nav-more.is-open .nav-more-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-desktop .nav-more-menu a {
+  padding: 9px 12px; border-radius: 9px; opacity: 1; font-size: 0.875rem;
+}
+.nav-desktop .nav-more-menu a::after { display: none; }
+.nav-desktop .nav-more-menu a:hover { background: var(--mint); }
+.nav-more-sep { height: 1px; margin: 6px 8px; background: var(--line); }
+.nav-mobile .nav-mobile-extra { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.nav-mobile .nav-mobile-extra a { flex: 1 1 auto; justify-content: center; }
