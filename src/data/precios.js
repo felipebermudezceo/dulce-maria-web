@@ -29,8 +29,8 @@ export const priceGroups = [
   },
   {
     id: "gineco",
-    short: "Ginecológica y obstétrica",
-    title: "Ecografía ginecológica y obstétrica",
+    short: "Ginecológica",
+    title: "Ecografía ginecológica",
     items: [
       { name: "Ecografía ginecológica transabdominal", price: 100000 },
       { name: "Ecografía ginecológica transvaginal", price: 100000 },
@@ -44,6 +44,13 @@ export const priceGroups = [
           "Informar si tienes alergias o antecedentes de infecciones pélvicas.",
         ],
       },
+    ],
+  },
+  {
+    id: "embarazo",
+    short: "Embarazo",
+    title: "Ecografía de embarazo",
+    items: [
       { name: "Ecografía obstétrica transvaginal", price: 100000, weeks: "De la semana 5 a la 10" },
       { name: "Ecografía obstétrica de control", price: 100000, twin: 180000, weeks: "Desde la semana 11" },
       { name: "Translucencia nucal", price: 180000, twin: 300000, weeks: "Semana 11 a 13.6" },
