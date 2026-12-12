@@ -87,7 +87,7 @@ export function PromoModal() {
           </svg>
         </button>
         <a
-          className="promo-image"
+          className={`promo-image${promo.mobile ? " has-mobile" : ""}`}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
@@ -99,6 +99,28 @@ export function PromoModal() {
             height={promo.imageHeight ?? 800}
           />
         </a>
+        {promo.mobile && (
+          <a
+            className="promo-mobile"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src={promo.mobile.image} alt="" width="580" height="660" />
+            <div className="promo-mobile-body">
+              <p className="promo-mobile-eyebrow">{promo.mobile.eyebrow}</p>
+              <p className="promo-mobile-title">{promo.mobile.title}</p>
+              <span className="promo-mobile-price">{promo.mobile.price}</span>
+              <p className="promo-mobile-list-title">{promo.mobile.listTitle}</p>
+              <ul className="promo-mobile-list">
+                {promo.mobile.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="promo-mobile-note">{promo.mobile.note}</p>
+            </div>
+          </a>
+        )}
         <div className="promo-actions">
           <a
             className="btn promo-wa"
