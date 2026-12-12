@@ -7,6 +7,8 @@
  * Para agregar una reseña, copia un objeto en `items`.
  * Campos opcionales por reseña:
  *   stars, date, source, photo, initials
+ *   url: enlace a ESA reseña en Google Maps (en Maps: abrir la reseña → Compartir → Copiar enlace).
+ *        Si no tiene, lleva a todas las reseñas.
  *
  * Más adelante este archivo puede alimentarse desde una API de Google.
  */

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Header } from "../components/Header";
 import { Hero } from "../components/Hero";
+import { ReviewsStrip } from "../components/ReviewsStrip";
 import { Services } from "../components/Services";
 import { Guia } from "../components/Guia";
 import { AboutDoctor } from "../components/AboutDoctor";
@@ -29,6 +30,7 @@ export function Home() {
       <Header />
       <main>
         <Hero />
+        <ReviewsStrip />
         <Services />
         <Guia />
         <AboutDoctor />
