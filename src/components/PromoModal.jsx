@@ -92,7 +92,12 @@ export function PromoModal() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={promo.image} alt={promo.imageAlt} width="1200" height="800" />
+          <img
+            src={promo.image}
+            alt={promo.imageAlt}
+            width={promo.imageWidth ?? 1200}
+            height={promo.imageHeight ?? 800}
+          />
         </a>
         <div className="promo-actions">
           <a

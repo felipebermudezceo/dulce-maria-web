@@ -10,12 +10,14 @@
  */
 
 export const promo = {
-  enabled: false,
-  id: "citologia",
-  image: "/images/citologia.jpg",
+  enabled: true,
+  id: "abdomen-total",
+  image: "/images/abdomen-total.jpg",
+  imageWidth: 1280,
+  imageHeight: 720,
   imageAlt:
-    "Citologías: tu salud también se ve en una muestra. Detección temprana, mayor tranquilidad y cuidado para ti. Agenda tu cita.",
-  whatsappMessage: "Hola, quiero agendar una citología",
+    "Ecografía de abdomen total por $100.000. Evaluamos hígado, vesícula y vías biliares, páncreas, bazo, riñones, aorta abdominal y vejiga. Agenda al 310 567 6841.",
+  whatsappMessage: "Hola, quiero agendar una ecografía de abdomen total de $100.000",
   button: "Agendar por WhatsApp",
   dismiss: "Ahora no",
   delayMs: 5000, // aparece 5 segundos después de entrar
