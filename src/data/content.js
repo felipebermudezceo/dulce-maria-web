@@ -19,6 +19,7 @@ export const site = {
 export const navigation = [
   { href: "#inicio", label: "Inicio" },
   { href: "#servicios", label: "Ecografías" },
+  { href: "#guia", label: "¿Cuál necesito?" },
   { href: "#nosotros", label: "Nosotros" },
   { href: "#reseñas", label: "Reseñas" },
   { href: "#preguntas", label: "Preguntas" },
