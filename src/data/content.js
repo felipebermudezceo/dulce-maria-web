@@ -104,8 +104,3 @@ export const mobileBar = {
   action: "Agendar por WhatsApp",
 };
 
-export const reviewsSection = {
-  eyebrow: "Reseñas",
-  title: "Lo que dicen nuestros pacientes",
-  googleCta: "Ver todas las reseñas en Google",
-};

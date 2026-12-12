@@ -5,7 +5,6 @@ import { ReviewsStrip } from "../components/ReviewsStrip";
 import { Services } from "../components/Services";
 import { Guia } from "../components/Guia";
 import { AboutDoctor } from "../components/AboutDoctor";
-import { Reviews } from "../components/Reviews";
 import { Faq } from "../components/Faq";
 import { Location } from "../components/Location";
 import { CTA } from "../components/CTA";
@@ -34,7 +33,6 @@ export function Home() {
         <Services />
         <Guia />
         <AboutDoctor />
-        <Reviews />
         <Faq />
         <Location />
         <CTA />

@@ -108,7 +108,7 @@ export function ReviewsStrip() {
   const viewportRef = useRef(null);
   useAutoScroll(viewportRef);
   return (
-    <section className="rstrip" aria-label="Opiniones de pacientes en Google">
+    <section className="rstrip" id="reseñas" aria-label="Opiniones de pacientes en Google">
       <a
         className="rstrip-head"
         href={reviews.googleReviewsUrl}
