@@ -3,13 +3,13 @@ import { site } from "../data/content";
 
 /**
  * Pantalla de bienvenida (splash).
- * Sale una sola vez por visita (sessionStorage) y dura ~2,4 s.
+ * Sale una sola vez por visita (sessionStorage) y dura ~1 s.
  * Se puede saltar con un toque o con cualquier tecla.
  */
 
 const storageKey = "dm-splash-seen";
-const SHOW_MS = 2400; // tiempo en pantalla antes de salir
-const EXIT_MS = 700; // duración de la animación de salida
+const SHOW_MS = 1000; // tiempo en pantalla antes de salir
+const EXIT_MS = 400; // duración de la animación de salida
 
 function alreadySeen() {
   try {
@@ -35,7 +35,7 @@ export function Splash() {
     markSeen();
     document.body.classList.add("splash-open");
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setStage("exit"), reduced ? 900 : SHOW_MS);
+    const timer = window.setTimeout(() => setStage("exit"), SHOW_MS);
     const skip = () => setStage("exit");
     window.addEventListener("keydown", skip);
     return () => {
