@@ -81,10 +81,10 @@ const organs = {
   },
   prostata: {
     label: "Próstata",
-    detail: "Tamaño de la próstata junto con riñones y vejiga.",
-    study: "Ecografía de vías urinarias y próstata",
+    detail: "Tamaño y forma de la próstata. También se evalúa en la ecografía de abdomen total.",
+    study: "Ecografía de próstata suprapúbica",
     serviceId: "renales",
-    message: "Hola, quiero agendar una ecografía de vías urinarias y próstata",
+    message: "Hola, quiero agendar una ecografía de próstata suprapúbica",
   },
   hombro: {
     label: "Hombro",
@@ -176,7 +176,7 @@ export const pregnancy = {
     {
       id: "translucencia",
       title: "Translucencia nucal",
-      weeks: "Semana 11 a 13 + 6 días",
+      weeks: "Semana 11 a 13.6",
       from: 11,
       to: 13,
       detail:
@@ -185,19 +185,19 @@ export const pregnancy = {
     },
     {
       id: "transabdominal",
-      title: "Obstétrica transabdominal",
-      weeks: "Desde la semana 14",
-      from: 14,
+      title: "Obstétrica de control",
+      weeks: "Desde la semana 11",
+      from: 11,
       to: 40,
       detail:
         "Control del crecimiento y desarrollo del bebé, líquido amniótico, placenta y posición.",
-      message: "Hola, quiero agendar una ecografía obstétrica transabdominal",
+      message: "Hola, quiero agendar una ecografía obstétrica de control",
     },
     {
       id: "anatomico",
       title: "Detalle anatómico",
-      weeks: "Semana 18 a 24",
-      from: 18,
+      weeks: "Semana 20 a 24",
+      from: 20,
       to: 24,
       detail:
         "Revisión detallada de los órganos del bebé: cerebro, corazón, columna, riñones, extremidades y más.",
@@ -206,8 +206,8 @@ export const pregnancy = {
     {
       id: "doppler",
       title: "Doppler obstétrico",
-      weeks: "Desde la semana 20",
-      from: 20,
+      weeks: "Desde la semana 24",
+      from: 24,
       to: 40,
       detail:
         "Evalúa el flujo de sangre de la placenta y el bebé. Lo indica tu médico, sobre todo en el tercer trimestre.",
@@ -222,6 +222,16 @@ export const pregnancy = {
       detail:
         "Valora el bienestar del bebé: movimientos, tono, respiración y líquido amniótico.",
       message: "Hola, quiero agendar un perfil biofísico",
+    },
+    {
+      id: "cervicometria",
+      title: "Cervicometría",
+      weeks: "Semana 16 a 24",
+      from: 16,
+      to: 24,
+      detail:
+        "Mide la longitud del cuello del útero para valorar el riesgo de parto prematuro.",
+      message: "Hola, quiero agendar una cervicometría",
     },
   ],
 };

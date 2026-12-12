@@ -2029,3 +2029,84 @@ body.splash-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .rstrip-viewport { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* ---------- Lista de precios ---------- */
+
+.precios { background: var(--ice, #f3fafb); }
+.precios-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.precios-cats { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 96px; }
+.precios-cats button {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; color: var(--petrol); font: inherit; font-size: 0.9rem; font-weight: 600;
+  text-align: left; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.precios-cats button span {
+  flex: none; min-width: 24px; padding: 2px 7px; border-radius: 999px;
+  background: var(--mint); color: var(--teal-deep); font-size: 0.75rem; text-align: center;
+}
+.precios-cats button:hover { border-color: var(--teal); }
+.precios-cats button.is-on { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.precios-cats button.is-on span { background: rgba(255,255,255,.16); color: #fff; }
+
+.precios-panel {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius, 18px);
+  box-shadow: var(--shadow); padding: 22px 24px;
+  animation: preciosIn .35s var(--ease);
+}
+@keyframes preciosIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.precios-panel h3 { margin: 0 0 6px; color: var(--petrol); font-size: 1.15rem; }
+
+.price-list { list-style: none; margin: 0; padding: 0; }
+.price-row { border-bottom: 1px solid var(--line); }
+.price-row:last-child { border-bottom: 0; }
+.price-main { display: flex; align-items: center; gap: 14px; padding: 13px 0; }
+.price-name { flex: 1; color: var(--petrol); font-size: 0.95rem; line-height: 1.35; }
+.price-weeks {
+  display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
+  background: var(--mint); color: var(--teal-deep); font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+}
+.price-prep-toggle {
+  margin-left: 8px; padding: 2px 9px; border: 1px solid var(--teal); border-radius: 999px;
+  background: transparent; color: var(--teal-deep); font: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+}
+.price-prep-toggle[aria-expanded="true"] { background: var(--teal); color: #fff; }
+.price-values { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; }
+.price-values strong { color: var(--petrol); font-size: 1.02rem; }
+.price-values em { font-style: normal; color: var(--muted); font-size: 0.76rem; }
+.price-wa {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(37, 211, 102, .12); color: var(--whatsapp, #25d366);
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.price-wa:hover { background: var(--whatsapp, #25d366); color: #fff; }
+.price-prep {
+  margin: -4px 0 14px; padding: 12px 14px 12px 30px; border-radius: 12px;
+  background: var(--ice, #f3fafb); color: var(--petrol); font-size: 0.85rem; line-height: 1.5;
+}
+.price-prep li + li { margin-top: 4px; }
+.precios-actions { display: flex; justify-content: center; margin-top: 18px; }
+
+@media (max-width: 760px) {
+  .precios-layout { grid-template-columns: 1fr; gap: 14px; }
+  .precios-cats {
+    position: static; flex-direction: row; overflow-x: auto; gap: 8px;
+    margin: 0; padding: 2px 0 6px; scrollbar-width: none;
+  }
+  .precios-cats::-webkit-scrollbar { display: none; }
+  .precios-cats button { flex: none; white-space: nowrap; padding: 9px 13px; font-size: 0.85rem; }
+  .precios-panel { padding: 16px; }
+  .price-main { gap: 10px; }
+  .price-name { font-size: 0.9rem; }
+  .price-weeks, .price-prep-toggle { margin: 5px 6px 0 0; }
+  .price-name .price-weeks:first-of-type { margin-left: 0; }
+  .price-name { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; }
+  .price-name > :first-child { margin-left: 0; }
+}
