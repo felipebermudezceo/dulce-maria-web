@@ -644,28 +644,9 @@
     background: transparent;
   }
 
-  .course-page .booking-notice {
-    min-height: 44px;
-    width: min(220px, 100%);
-    max-width: 100%;
-    min-width: 0;
-    padding: 7px 10px;
-    gap: 8px;
-  }
 
-  .course-page .booking-notice-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-  }
 
-  .course-page .booking-notice strong {
-    font-size: 0.94rem;
-  }
 
-  .course-page .booking-notice p {
-    font-size: 0.88rem;
-  }
 }
 
 @media (max-width: 767px) and (max-height: 700px) {

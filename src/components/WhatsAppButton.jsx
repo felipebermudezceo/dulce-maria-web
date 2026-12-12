@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { whatsappUrl } from "../lib/whatsapp";
 import { contact } from "../data/contact";
-import { BookingNotice } from "./BookingNotice";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { InstagramIcon } from "./InstagramIcon";
 import { BookingButton } from "./BookingButton";
@@ -38,9 +37,6 @@ function FloatingBooking() {
 export function WhatsAppButton({ showBooking = false }) {
   return (
     <div className="float-bar" data-track-zone="flotante">
-      <div className="float-bar-left">
-        <BookingNotice />
-      </div>
       <div className="float-bar-actions">
         {showBooking && <FloatingBooking />}
         <a
