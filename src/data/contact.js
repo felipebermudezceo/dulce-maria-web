@@ -27,8 +27,12 @@ export const contact = {
   whatsapp: {
     phone: "573105676841",
     display: "wa.me/573105676841",
+    // Mensaje de los botones generales de WhatsApp.
+    // "intro" y "ref" se usan en los botones de cada ecografía (ver src/lib/whatsapp.js).
+    intro: "Hola, vengo de la página web.",
+    ref: "(Ref: WEB)",
     messages: {
-      default: "Hola, quiero agendar una cita para una ecografía",
+      default: "Hola, vengo de la página web y quiero agendar una cita. (Ref: WEB)",
       allStudies: "Hola, quiero conocer todas las ecografías disponibles",
     },
   },

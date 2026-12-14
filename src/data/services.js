@@ -82,7 +82,7 @@ export const services = [
     id: "doppler",
     title: "Doppler Vascular",
     description: "Estudio del flujo sanguíneo con equipos de última generación.",
-    whatsappMessage: "Hola, quiero agendar una cita para una doppler vascular",
+    whatsappMessage: "Hola, quiero agendar una cita para un doppler vascular",
   },
   {
     id: "articular",

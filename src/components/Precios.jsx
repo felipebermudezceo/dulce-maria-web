@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 
 function PriceRow({ item }) {
   const [open, setOpen] = useState(false);
-  const message = `Hola, quiero agendar: ${item.name} (${formatCop(item.price)})`;
+  const message = `Hola, quiero agendar una cita para: ${item.name} (${formatCop(item.price)})`;
   return (
     <li className="price-row">
       <div className="price-main">
