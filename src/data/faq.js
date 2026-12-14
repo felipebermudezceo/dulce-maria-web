@@ -55,7 +55,7 @@ export const faqs = [
   {
     question: "¿Hacen infiltraciones de rodilla y hombro en Bogotá?",
     answer:
-      "Sí. El Dr. Manuel Silva (Medicina Interna) realiza infiltraciones articulares de rodilla y hombro guiadas por ecografía, con corticoide, PRP (plasma rico en plaquetas) o ácido hialurónico, además de artrocentesis de rodilla.",
+      "Sí. El Dr. Manuel Silva (Medicina Interna) realiza infiltraciones articulares de rodilla y hombro con corticoide, PRP (plasma rico en plaquetas) o ácido hialurónico, además de artrocentesis de rodilla.",
     link: { href: "/infiltraciones", label: "Ver infiltraciones articulares" },
   },
 ];

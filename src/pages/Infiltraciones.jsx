@@ -14,8 +14,8 @@ import "../styles/infiltraciones.css";
 
 export function Infiltraciones() {
   usePageMeta(
-    "Infiltraciones de Rodilla y Hombro en Bogotá | Guiadas por Ecografía",
-    "Infiltraciones articulares de rodilla y hombro en Bogotá guiadas por ecografía: corticoide, PRP (plasma rico en plaquetas) y ácido hialurónico. Artrocentesis de rodilla. Dr. Manuel Silva, Calle 127."
+    "Infiltraciones de Rodilla y Hombro en Bogotá | Dr. Manuel Silva",
+    "Infiltraciones articulares de rodilla y hombro en Bogotá: corticoide, PRP (plasma rico en plaquetas) y ácido hialurónico. Artrocentesis de rodilla. Dr. Manuel Silva, Calle 127."
   );
 
   return (

@@ -19,10 +19,10 @@ export const infiltracionesLink = {
 
 export const infiltraciones = {
   name: "Infiltraciones Articulares",
-  eyebrow: "Guiadas por ecografía",
+  eyebrow: "Rodilla y hombro",
   title: "Infiltraciones",
   titleAccent: "Articulares",
-  lead: "Alivio del dolor articular con un procedimiento guiado por ecografía en tiempo real, a cargo del Dr. Manuel Silva.",
+  lead: "Alivio del dolor articular con un procedimiento rápido y ambulatorio, a cargo del Dr. Manuel Silva.",
   primaryCta: "Agendar cita",
   secondaryCta: "Conocer el procedimiento",
   whatsappMessage:
@@ -31,16 +31,16 @@ export const infiltraciones = {
 
 export const infiltracionesAboutSection = {
   eyebrow: "¿Qué son?",
-  title: "Un procedimiento preciso y guiado en tiempo real",
+  title: "Un procedimiento rápido y ambulatorio",
   lead:
-    "La infiltración articular consiste en aplicar medicamento directamente en la articulación afectada. Al realizarla guiada por ecografía, el especialista visualiza la articulación en todo momento para ubicar el punto exacto con mayor precisión y seguridad.",
+    "La infiltración articular consiste en aplicar medicamento directamente en la articulación afectada para disminuir la inflamación y el dolor. El especialista valora cada caso y realiza el procedimiento en consulta.",
 };
 
 export const infiltracionesBenefits = [
   {
     icon: "check",
-    title: "Mayor precisión",
-    text: "La guía ecográfica permite ubicar la aguja con exactitud dentro de la articulación.",
+    title: "Acción directa",
+    text: "El medicamento se aplica dentro de la articulación, justo donde está la inflamación.",
   },
   {
     icon: "clock",
@@ -117,7 +117,7 @@ export const infiltracionesSpecialist = {
   name: "Dr. Manuel Silva",
   specialty: "Medicina Interna",
   description:
-    "El Dr. Manuel Silva realiza las infiltraciones articulares guiadas por ecografía en nuestra sede, evaluando cada caso y acompañando al paciente durante todo el procedimiento.",
+    "El Dr. Manuel Silva realiza las infiltraciones articulares en nuestra sede, evaluando cada caso y acompañando al paciente durante todo el procedimiento.",
 };
 
 export const infiltracionesCtaSection = {
