@@ -4,6 +4,7 @@ import { Header } from "../components/Header";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { InfiltracionesHero } from "../components/infiltraciones/InfiltracionesHero";
 import { InfiltracionesAbout } from "../components/infiltraciones/InfiltracionesAbout";
+import { InfiltracionesPuntos } from "../components/infiltraciones/InfiltracionesPuntos";
 import { InfiltracionesTypes } from "../components/infiltraciones/InfiltracionesTypes";
 import { InfiltracionesJoints } from "../components/infiltraciones/InfiltracionesJoints";
 import { InfiltracionesArtrocentesis } from "../components/infiltraciones/InfiltracionesArtrocentesis";
@@ -27,6 +28,7 @@ export function Infiltraciones() {
       <main>
         <InfiltracionesHero />
         <InfiltracionesAbout />
+        <InfiltracionesPuntos />
         <InfiltracionesTypes />
         <InfiltracionesJoints />
         <InfiltracionesArtrocentesis />

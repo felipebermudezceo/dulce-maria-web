@@ -126,3 +126,42 @@ export const infiltracionesCtaSection = {
   text: "Escríbenos por WhatsApp y te ayudamos a agendar tu valoración con el Dr. Manuel Silva.",
   button: "Consultar por WhatsApp",
 };
+
+/**
+ * SIMULADOR "ENCUENTRA EL PUNTO DE INFILTRACIÓN" (rodilla)
+ * x / y = posición del punto sobre la imagen, en % (0 = izquierda/arriba).
+ * La imagen es una rodilla derecha vista de frente: el lado externo
+ * (lateral) queda a la izquierda de la pantalla.
+ */
+export const infiltracionesPuntosSection = {
+  eyebrow: "Interactivo",
+  title: "Encuentra el punto de infiltración",
+  lead: "Mueve la jeringa sobre la rodilla. Mientras más cerca estés de un punto correcto, más se ilumina.",
+  touchLead: "Toca la rodilla para buscar los puntos correctos de infiltración.",
+  note: "Ilustración educativa. El punto exacto lo define el especialista después de valorar cada caso.",
+  image: "/images/rodilla-frente.jpg",
+};
+
+export const infiltracionesPuntos = [
+  {
+    id: "superolateral",
+    name: "Superolateral (suprapatelar)",
+    x: 44,
+    y: 28.5,
+    text: "Por encima y por fuera de la rótula, con la rodilla extendida. Es el acceso más usado: la aguja llega al receso que está sobre la rótula, donde se acumula el líquido.",
+  },
+  {
+    id: "anterolateral",
+    name: "Anterolateral (infrapatelar externo)",
+    x: 46,
+    y: 48.5,
+    text: "Por fuera del tendón rotuliano, justo debajo de la rótula, con la rodilla doblada. Se usa cuando la rodilla no se puede extender por completo.",
+  },
+  {
+    id: "anteromedial",
+    name: "Anteromedial (infrapatelar interno)",
+    x: 54.3,
+    y: 48.5,
+    text: "Por dentro del tendón rotuliano, a la misma altura que el anterolateral. Es una alternativa según la anatomía y la molestia del paciente.",
+  },
+];
