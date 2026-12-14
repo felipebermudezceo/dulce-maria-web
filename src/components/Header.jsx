@@ -140,13 +140,12 @@ export function Header() {
                     {item.label}
                   </a>
                 ))}
-              <span className="nav-more-sep" aria-hidden="true" />
-              <HeaderNavLink link={infiltracionesLink} className="nav-more-link" />
             </div>
           </div>
         </nav>
 
         <div className="header-actions">
+          <HeaderNavLink link={infiltracionesLink} className="btn btn-header-ghost" />
           <HeaderNavLink link={courses} className="btn btn-header-course" />
           <a
             className="btn btn-header"
@@ -182,9 +181,6 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          <div className="nav-mobile-extra">
-            <HeaderNavLink link={infiltracionesLink} className="btn btn-header-ghost" onNavigate={() => setOpen(false)} />
-          </div>
           <p className="nav-mobile-meta">
             {contact.address.street}
             <br />
