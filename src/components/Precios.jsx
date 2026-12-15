@@ -35,7 +35,6 @@ function PriceRow({ item }) {
           {nextYearPrices.show && (
             <small className="price-next">
               {nextYearPrices.year}: {formatCop(item.price + nextYearPrices.increase)}
-              {item.twin && ` · ${formatCop(item.twin + nextYearPrices.increase)}`}
             </small>
           )}
         </span>
