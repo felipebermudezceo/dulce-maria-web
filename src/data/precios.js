@@ -15,6 +15,17 @@ export const preciosSection = {
   note: "Precios sujetos a cambios. Confirma el valor al agendar.",
 };
 
+/**
+ * PRECIOS DEL PRÓXIMO AÑO
+ * Se muestran en letra pequeña debajo de cada precio.
+ * show: false para ocultarlos. increase: cuánto se suma a cada precio.
+ */
+export const nextYearPrices = {
+  show: true,
+  year: 2027,
+  increase: 20000,
+};
+
 export const priceGroups = [
   {
     id: "general",

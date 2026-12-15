@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { preciosSection, priceGroups, formatCop } from "../data/precios";
+import { preciosSection, priceGroups, formatCop, nextYearPrices } from "../data/precios";
 import { whatsappUrl } from "../lib/whatsapp";
 import { BookingButton } from "./BookingButton";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -31,6 +31,12 @@ function PriceRow({ item }) {
             <em>
               {preciosSection.twinLabel} {formatCop(item.twin)}
             </em>
+          )}
+          {nextYearPrices.show && (
+            <small className="price-next">
+              {nextYearPrices.year}: {formatCop(item.price + nextYearPrices.increase)}
+              {item.twin && ` · ${formatCop(item.twin + nextYearPrices.increase)}`}
+            </small>
           )}
         </span>
         <a

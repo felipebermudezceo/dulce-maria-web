@@ -2087,6 +2087,7 @@ body.splash-open { overflow: hidden; }
 .price-values { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; }
 .price-values strong { color: var(--petrol); font-size: 1.02rem; }
 .price-values em { font-style: normal; color: var(--muted); font-size: 0.76rem; }
+.price-next { margin-top: 2px; color: #9fb2b8; font-size: 0.66rem; letter-spacing: 0.01em; }
 .price-wa {
   flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
   background: rgba(37, 211, 102, .12); color: var(--whatsapp, #25d366);
