@@ -2068,7 +2068,12 @@ body.splash-open { overflow: hidden; }
   animation: preciosIn .35s var(--ease);
 }
 @keyframes preciosIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.precios-panel h3 { margin: 0 0 6px; color: var(--petrol); font-size: 1.15rem; }
+.precios-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.precios-year {
+  flex: none; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+}
+.precios-panel h3 { margin: 0; color: var(--petrol); font-size: 1.15rem; }
 
 .price-list { list-style: none; margin: 0; padding: 0; }
 .price-row { border-bottom: 1px solid var(--line); }
@@ -2087,7 +2092,6 @@ body.splash-open { overflow: hidden; }
 .price-values { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; }
 .price-values strong { color: var(--petrol); font-size: 1.02rem; }
 .price-values em { font-style: normal; color: var(--muted); font-size: 0.76rem; }
-.price-next { margin-top: 2px; color: #9fb2b8; font-size: 0.66rem; letter-spacing: 0.01em; }
 .price-wa {
   flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
   background: rgba(37, 211, 102, .12); color: var(--whatsapp, #25d366);

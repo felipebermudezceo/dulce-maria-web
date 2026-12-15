@@ -12,19 +12,11 @@ export const preciosSection = {
   lead: "Valores en pesos colombianos. Agenda en línea o escríbenos por WhatsApp.",
   twinLabel: "Gemelar",
   prepLabel: "Preparación",
-  note: "Precios sujetos a cambios. Confirma el valor al agendar.",
+  // Año de vigencia de los precios: se muestra como un aviso discreto.
+  validYear: 2026,
+  note: "Precios vigentes para 2026, sujetos a cambios. Confirma el valor al agendar.",
 };
 
-/**
- * PRECIOS DEL PRÓXIMO AÑO
- * Se muestran en letra pequeña debajo de cada precio.
- * show: false para ocultarlos. increase: cuánto se suma a cada precio.
- */
-export const nextYearPrices = {
-  show: true,
-  year: 2027,
-  increase: 20000,
-};
 
 export const priceGroups = [
   {
